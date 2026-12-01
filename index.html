@@ -3,186 +3,162 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#181d25">
 <title>GBA Games</title>
 
 <style>
+:root {
+    --bg: #12161c;
+    --bar: #181d25;
+    --line: #272e39;
+    --text: #e7eaef;
+    --dim: #8d97a6;
+    --hi: #478ac9;
+}
+
 * {
     box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    margin: 0;
-    background: #0d1019;
-    color: white;
-    font-family: Arial, sans-serif;
+    font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
 }
 
-header {
-    background: linear-gradient(135deg, #171b32, #292052);
-    padding: 45px 20px;
-    text-align: center;
-    border-bottom: 1px solid #38345e;
+a {
+    color: inherit;
+    text-decoration: none;
 }
 
-.logo {
-    width: 100px;
-    height: auto;
-    margin-bottom: 10px;
+:focus-visible {
+    outline: 2px solid var(--hi);
+    outline-offset: 2px;
 }
 
-header h1 {
-    font-size: 36px;
-    margin: 10px 0;
-}
-
-header p {
-    color: #aaa9c5;
-}
-
-.container {
-    max-width: 1250px;
-    margin: auto;
-    padding: 30px 20px;
-}
-
-.topbar {
+.top {
+    position: sticky;
+    top: 0;
+    z-index: 5;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 25px;
+    gap: .9rem;
+    padding: .65rem 1rem;
+    background: var(--bar);
+    border-bottom: 1px solid var(--line);
 }
 
-.search {
-    background: #191d2b;
-    border: 1px solid #343950;
-    padding: 14px 18px;
-    border-radius: 10px;
-    color: white;
-    width: 300px;
-    max-width: 100%;
+.brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    white-space: nowrap;
+}
+
+.top input {
+    margin-left: auto;
+    flex: 1;
+    max-width: 380px;
+    padding: .5rem .8rem;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--text);
+    font: inherit;
+}
+
+.top input:focus {
+    border-color: var(--hi);
     outline: none;
-    font-size: 15px;
 }
 
-.search:focus {
-    border-color: #9b78ff;
+main {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 1rem 1rem 3rem;
 }
 
-.count {
-    color: #aaa9c5;
-    font-size: 14px;
-}
-
-.tabs {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-}
-
-.tab {
-    background: #191d2b;
-    color: #aaa9c5;
-    border: 1px solid #343950;
-    padding: 11px 18px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 14px;
-}
-
-.tab.active, .tab:hover {
-    background: #7956db;
-    border-color: #7956db;
-    color: white;
-}
-
-h2 {
-    font-size: 22px;
-    margin-bottom: 20px;
-}
-
-.games {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 13px;
-}
-
-.game {
+.info {
     display: flex;
     align-items: center;
-    min-height: 65px;
-    padding: 15px;
-    background: #191d2b;
-    border: 1px solid #292e40;
-    border-radius: 10px;
-    color: #e9e8f5;
-    text-decoration: none;
-    font-size: 14px;
-    transition: 0.2s;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    color: var(--dim);
+    font-size: .85rem;
 }
 
-.game:hover {
-    background: #25203e;
-    border-color: #9874ff;
-    transform: translateY(-3px);
-    color: white;
+.grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: .6rem;
 }
 
-.game::before {
-    content: "🎮";
-    margin-right: 12px;
-    font-size: 19px;
-}
-
-.collection {
-    margin-top: 45px;
-}
-
-.collection .game::before {
-    content: "🕹️";
-}
-
-.hidden {
-    display: none !important;
-}
-
-footer {
-    text-align: center;
-    padding: 35px 20px;
-    margin-top: 50px;
-    background: #151925;
-    color: #888ba3;
-    border-top: 1px solid #292e40;
-}
-
-.wiki {
-    display: inline-block;
-    margin-top: 15px;
-    background: #7956db;
-    color: white;
-    text-decoration: none;
-    padding: 13px 22px;
+.tile {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
     border-radius: 8px;
+    overflow: hidden;
+    background: var(--bar);
+    border: 1px solid var(--line);
 }
 
-.wiki:hover {
-    background: #9474f5;
+.tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .2s;
 }
 
-@media(max-width: 600px) {
-    header h1 {
-        font-size: 27px;
+.tile:hover img {
+    transform: scale(1.06);
+}
+
+.tile span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 1.5rem .5rem .5rem;
+    font-size: .8rem;
+    font-weight: 600;
+    background: linear-gradient(transparent, rgba(0,0,0,.88));
+    opacity: 0;
+    transition: opacity .15s;
+}
+
+.tile:hover span,
+.tile:focus-visible span {
+    opacity: 1;
+}
+
+.empty {
+    display: none;
+    color: var(--dim);
+    padding: 2rem 0;
+}
+
+@media (hover: none) {
+    .tile span {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
     }
 
-    .search {
-        width: 100%;
-    }
-
-    .games {
-        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    .brand {
+        font-size: 1rem;
     }
 }
 </style>
@@ -190,228 +166,205 @@ footer {
 
 <body>
 
-<header>
-    <img src="Binaries/gba.png" class="logo" alt="GBA Logo">
-    <h1>GBA GAME CENTER</h1>
-    <p>Your collection of classic games, all in one place.</p>
-</header>
-
-<div class="container">
-
-    <div class="topbar">
-        <h2>Game Library</h2>
-        <input type="text" class="search" id="search"
-        placeholder="Search games..." oninput="searchGames()">
-        <span class="count" id="count"></span>
-    </div>
-
-    <div class="tabs">
-        <button class="tab active" onclick="showCategory('gba',this)">Game Boy Advance</button>
-        <button class="tab" onclick="showCategory('gb',this)">Game Boy</button>
-        <button class="tab" onclick="showCategory('nes',this)">NES</button>
-        <button class="tab" onclick="showCategory('all',this)">All Games</button>
-    </div>
-
-    <h2 id="categoryTitle">Game Boy Advance Games</h2>
-
-    <div class="games" id="gba">
-        <a class="game" href="./launcher.html#advancewars">Advance Wars</a>
-        <a class="game" href="./launcher.html#advancewars2">Advance Wars 2</a>
-        <a class="game" href="./launcher.html#aladdin">Aladdin</a>
-        <a class="game" href="./launcher.html#alienhominid">Alien Hominid</a>
-        <a class="game" href="./launcher.html#atari">Atari Anniversary Advance</a>
-        <a class="game" href="./launcher.html#bomberman_max2blue">Bomberman Max 2 - Blue Advance</a>
-        <a class="game" href="./launcher.html#bomberman_tournament">Bomberman Tournament</a>
-        <a class="game" href="./launcher.html#bubblebobble">Bubble Bobble: Old and New</a>
-        <a class="game" href="./launcher.html#cbha">Crash Bandicoot - The Huge Adventure</a>
-        <a class="game" href="./launcher.html#cbprr">Crash Bandicoot - Purple Riptos Rampage</a>
-        <a class="game" href="./launcher.html#cb2">Crash Bandicoot 2 - N-Tranced</a>
-        <a class="game" href="./launcher.html#cnk">Crash Nitro Kart</a>
-        <a class="game" href="./launcher.html#croket1">Croket! - Yume no Banker Survival!</a>
-        <a class="game" href="./launcher.html#croket2">Croket! 2 - Yami no Bank to Banqueen</a>
-        <a class="game" href="./launcher.html#croket3">Croket! 3 - Granu Oukoku no Nazo</a>
-        <a class="game" href="./launcher.html#croket4">Croket! 4 - Bank no Mori no Mamorigami</a>
-        <a class="game" href="./launcher.html#digimon_racing">Digimon Racing</a>
-        <a class="game" href="./launcher.html#dkkos">DK - King Of Swing</a>
-        <a class="game" href="./launcher.html#dkc">Donkey Kong Country</a>
-        <a class="game" href="./launcher.html#dkc2">Donkey Kong Country 2</a>
-        <a class="game" href="./launcher.html#dkc3">Donkey Kong Country 3</a>
-        <a class="game" href="./launcher.html#dm">Doom</a>
-        <a class="game" href="./launcher.html#dm2">Doom 2</a>
-        <a class="game" href="./launcher.html#dbz_supersonic">Dragon Ball Z - Supersonic Warriors</a>
-        <a class="game" href="./launcher.html#drilldozer">Drill Dozer</a>
-        <a class="game" href="./launcher.html#earthwormjim">Earthworm Jim</a>
-        <a class="game" href="./launcher.html#earthwormjim2">Earthworm Jim 2</a>
-        <a class="game" href="./launcher.html#ff1and2">Final Fantasy 1 &amp; 2 Advance</a>
-        <a class="game" href="./launcher.html#ff4S">Final Fantasy IV Advance (Sound Restoration Mod)</a>
-        <a class="game" href="./launcher.html#ff6">Final Fantasy VI Advance</a>
-        <a class="game" href="./launcher.html#final_fantasy_tactics">Final Fantasy Tactics Advance</a>
-        <a class="game" href="./launcher.html#fire_emblem">Fire Emblem</a>
-        <a class="game" href="./launcher.html#frogger1">Frogger Advance - The Great Quest</a>
-        <a class="game" href="./launcher.html#frogger2">Frogger's Adventures - Temple of the Frog</a>
-        <a class="game" href="./launcher.html#frogger3">Frogger's Adventures 2 - The Lost Wand</a>
-        <a class="game" href="./launcher.html#fzero_gp">F-Zero - GP Legend</a>
-        <a class="game" href="./launcher.html#fzero_max">F-Zero - Maximum Velocity</a>
-        <a class="game" href="./launcher.html#gamewatch4">Game &amp; Watch Gallery 4</a>
-        <a class="game" href="./launcher.html#goldensun">Golden Sun</a>
-        <a class="game" href="./launcher.html#gta">Grand Theft Auto Advance</a>
-        <a class="game" href="./launcher.html#gunstar_super_heroes">Gunstar Super Heroes</a>
-        <a class="game" href="./launcher.html#hamtaro_heartbreak">Hamtaro - Ham-Ham Heartbreak</a>
-        <a class="game" href="./launcher.html#hmfmt">Harvest Moon - Friends Of Mineral Town</a>
-        <a class="game" href="./launcher.html#hmmfmt">Harvest Moon - More Friends Of Mineral Town</a>
-        <a class="game" href="./launcher.html#iridion">Iridion 3D</a>
-        <a class="game" href="./launcher.html#kirbymirror">Kirby &amp; The Amazing Mirror</a>
-        <a class="game" href="./launcher.html#kirbynightmare">Kirby: Nightmare in Dreamland</a>
-        <a class="game" href="./launcher.html#superstar">Mario &amp; Luigi: Superstar Saga</a>
-        <a class="game" href="./launcher.html#mariokart">Mario Kart: Super Circuit</a>
-        <a class="game" href="./launcher.html#marioparty">Mario Party Advance</a>
-        <a class="game" href="./launcher.html#mariopinball">Mario Pinball Land</a>
-        <a class="game" href="./launcher.html#mvsdk">Mario V.S. Donkey Kong</a>
-        <a class="game" href="./launcher.html#megamanbass">Megaman &amp; Bass</a>
-        <a class="game" href="./launcher.html#megaman_battle1">Megaman Battle Network 1</a>
-        <a class="game" href="./launcher.html#megaman_battle2">Megaman Battle Network 2</a>
-        <a class="game" href="./launcher.html#megaman_battle3_blue">Megaman Battle Network 3 Blue</a>
-        <a class="game" href="./launcher.html#megaman_battle4_blue">Megaman Battle Network 4 Blue Moon</a>
-        <a class="game" href="./launcher.html#megaman_battle4_red">Megaman Battle Network 4 Red Sun</a>
-        <a class="game" href="./launcher.html#megaman_battle5">Megaman Battle Network 5 Team Protoman</a>
-        <a class="game" href="./launcher.html#megaman_battle6">Megaman Battle Network 6 Cybeast Falzar</a>
-        <a class="game" href="./launcher.html#megaman_zero1">Megaman Zero</a>
-        <a class="game" href="./launcher.html#megaman_zero2">Megaman Zero 2</a>
-        <a class="game" href="./launcher.html#megaman_zero3">Megaman Zero 3</a>
-        <a class="game" href="./launcher.html#megaman_zero4">Megaman Zero 4</a>
-        <a class="game" href="./launcher.html#metalslug">Metal Slug Advance</a>
-        <a class="game" href="./launcher.html#metroid_fusion">Metroid Fusion</a>
-        <a class="game" href="./launcher.html#mzm">Metroid Zero Mission</a>
-        <a class="game" href="./launcher.html#momotarou_dentetsu">Momotarou Dentetsu G Gold Deck wo Tsukure!</a>
-        <a class="game" href="./launcher.html#monopoly">Monopoly</a>
-        <a class="game" href="./launcher.html#monster_force">Monster Force</a>
-        <a class="game" href="./launcher.html#mortal_kombat">Mortal Kombat Advance</a>
-        <a class="game" href="./launcher.html#nfsu">Need For Speed - Underground</a>
-        <a class="game" href="./launcher.html#nfsu2">Need For Speed - Underground 2</a>
-        <a class="game" href="./launcher.html#onepiece">One Piece</a>
-        <a class="game" href="./launcher.html#pacman_world">Pacman World</a>
-        <a class="game" href="./launcher.html#pacman_world2">Pacman World 2</a>
-        <a class="game" href="./launcher.html#pokemonemerald">Pokemon Emerald</a>
-        <a class="game" href="./launcher.html#pokemonek">Pokemon Emerald (Kaizo Mod)</a>
-        <a class="game" href="./launcher.html#eprp">Pokemon Emerald (Party Randomizer Plus Mod)</a>
-        <a class="game" href="./launcher.html#pokemongreen">Pokemon Leaf Green</a>
-        <a class="game" href="./launcher.html#pokemonred">Pokemon Fire Red</a>
-        <a class="game" href="./launcher.html#pokemonlp">Pokemon Light Platinum (Ruby Mod)</a>
-        <a class="game" href="./launcher.html#mysteryred">Pokemon Mystery Dungeon Red</a>
-        <a class="game" href="./launcher.html#pokemonruby">Pokemon Ruby</a>
-        <a class="game" href="./launcher.html#pokemonsapphire">Pokemon Sapphire</a>
-        <a class="game" href="./launcher.html#pprs">Pokemon Pinball - Ruby &amp; Sapphire</a>
-        <a class="game" href="./launcher.html#gba_video_pokemon_1">Pokemon Video Show Pak 1</a>
-        <a class="game" href="./launcher.html#gba_video_pokemon_2">Pokemon Video Show Pak 2</a>
-        <a class="game" href="./launcher.html#gba_video_pokemon_3">Pokemon Video Show Pak 3</a>
-        <a class="game" href="./launcher.html#gba_video_pokemon_4">Pokemon Video Show Pak 4</a>
-        <a class="game" href="./launcher.html#puyopop">Puyo Pop</a>
-        <a class="game" href="./launcher.html#ppf">Puyo Pop Fever</a>
-        <a class="game" href="./launcher.html#r3hh">Rayman 3 - Hoodlum Havoc</a>
-        <a class="game" href="./launcher.html#sonic_advance">Sonic Advance</a>
-        <a class="game" href="./launcher.html#sonic_advance2">Sonic Advance 2</a>
-        <a class="game" href="./launcher.html#sonic_advance3">Sonic Advance 3</a>
-        <a class="game" href="./launcher.html#sonicbattle">Sonic Battle</a>
-        <a class="game" href="./launcher.html#sonicpinball">Sonic Pinball</a>
-        <a class="game" href="./launcher.html#sthg">Sonic The Hedgehog - Genesis</a>
-        <a class="game" href="./launcher.html#spyro_adventure">Spyro Adventure</a>
-        <a class="game" href="./launcher.html#spyro_ice">Spyro: Season of Ice</a>
-        <a class="game" href="./launcher.html#spyro_flame">Spyro 2: Season of Flame</a>
-        <a class="game" href="./launcher.html#supermarioadvance">Super Mario Advance</a>
-        <a class="game" href="./launcher.html#supermarioadvance2">Super Mario Advance 2</a>
-        <a class="game" href="./launcher.html#supermarioadvance3">Super Mario Advance 3</a>
-        <a class="game" href="./launcher.html#supermarioadvance4">Super Mario Advance 4</a>
-        <a class="game" href="./launcher.html#sma4+">Super Mario Advance 4 (Wii U Version)</a>
-        <a class="game" href="./launcher.html#supermonkeyballjr">Super Monkey Ball Jr</a>
-        <a class="game" href="./launcher.html#super_street_fighter_2_turbo_revival">Super Street Fighter II: Turbo Revival</a>
-        <a class="game" href="./launcher.html#super_street_fighter_3_alpha">Super Street Fighter III: Alpha</a>
-        <a class="game" href="./launcher.html#tales_of_phantasia">Tales of Phantasia</a>
-        <a class="game" href="./launcher.html#tak2_staff_of_dreams">Tak 2: The Staff of Dreams</a>
-        <a class="game" href="./launcher.html#tmnt">Teenage Mutant Ninja Turtles</a>
-        <a class="game" href="./launcher.html#tetris_worlds">Tetris Worlds</a>
-        <a class="game" href="./launcher.html#sims_bustin_out">The Sims: Bustin ' Out</a>
-        <a class="game" href="./launcher.html#sims2">The Sims 2</a>
-        <a class="game" href="./launcher.html#simpsons">The Simpsons: Road Rage</a>
-        <a class="game" href="./launcher.html#thps2">Tony Hawk's Pro Skater 2</a>
-        <a class="game" href="./launcher.html#turok_evolution">Turok Evolution</a>
-        <a class="game" href="./launcher.html#ty2">Ty the Tasmanian Tiger 2 - Bush Rescue</a>
-        <a class="game" href="./launcher.html#ty3">Ty the Tasmanian Tiger 3 - Night of the Quinkan</a>
-        <a class="game" href="./launcher.html#warioland4">Wario Land 4</a>
-        <a class="game" href="./launcher.html#wario_ware">Wario Ware Inc</a>
-        <a class="game" href="./launcher.html#zelda_past">The Legend of Zelda: A Link to the Past</a>
-        <a class="game" href="./launcher.html#zelda_minish">The Legend of Zelda: The Minish Cap</a>
-    </div>
-
-    <div class="collection hidden" id="gb">
-        <h2>Game Boy Game Collections</h2>
-        <div class="games">
-            <a class="game" href="./launcher.html#pokemongb">The Pokemon Collection</a>
-            <a class="game" href="./launcher.html#marioland">The Mario Land Collection</a>
-        </div>
-    </div>
-
-    <div class="collection hidden" id="nes">
-        <h2>NES Game Collections</h2>
-        <div class="games">
-            <a class="game" href="./launcher.html#nesgh1">NES Greatest Hits 1</a>
-        </div>
-    </div>
-
-    <p id="noResults" class="hidden">No games found. Try another search.</p>
-
+<div class="top">
+    <a class="brand" href="./">GBA Games</a>
+    <input id="q" type="search" placeholder="Search games..." aria-label="Search games" autocomplete="off">
 </div>
 
-<footer>
-    <p>GBA GAME CENTER</p>
-    <p>Relive the classics.</p>
-    <a class="wiki" href="https://github.com/Browncha023/GBA/wiki" target="_blank">Game Wiki & Controls</a>
-</footer>
+<main>
+    <div class="info">
+        <span>Game Library</span>
+        <span id="count"></span>
+    </div>
+
+    <ul class="grid" id="all"></ul>
+
+    <p class="empty" id="empty">No games found.</p>
+</main>
 
 <script>
-let currentCategory = "gba";
+const ALL = `
+advancewars|Advance Wars
+advancewars2|Advance Wars 2
+aladdin|Aladdin
+alienhominid|Alien Hominid
+atari|Atari Anniversary Advance
+bomberman_max2blue|Bomberman Max 2 - Blue Advance
+bomberman_tournament|Bomberman Tournament
+bubblebobble|Bubble Bobble: Old and New
+cbha|Crash Bandicoot - The Huge Adventure
+cbprr|Crash Bandicoot - Purple Riptos Rampage
+cb2|Crash Bandicoot 2 - N-Tranced
+cnk|Crash Nitro Kart
+croket1|Croket! - Yume no Banker Survival!
+croket2|Croket! 2 - Yami no Bank to Banqueen
+croket3|Croket! 3 - Granu Oukoku no Nazo
+croket4|Croket! 4 - Bank no Mori no Mamorigami
+digimon_racing|Digimon Racing
+dkkos|DK - King Of Swing
+dkc|Donkey Kong Country
+dkc2|Donkey Kong Country 2
+dkc3|Donkey Kong Country 3
+dm|Doom
+dm2|Doom 2
+dbz_supersonic|Dragon Ball Z - Supersonic Warriors
+drilldozer|Drill Dozer
+earthwormjim|Earthworm Jim
+earthwormjim2|Earthworm Jim 2
+ff1and2|Final Fantasy 1 & 2 Advance
+ff4S|Final Fantasy IV Advance (Sound Restoration Mod)
+ff6|Final Fantasy VI Advance
+final_fantasy_tactics|Final Fantasy Tactics Advance
+fire_emblem|Fire Emblem
+frogger1|Frogger Advance - The Great Quest
+frogger2|Frogger's Adventures - Temple of the Frog
+frogger3|Frogger's Adventures 2 - The Lost Wand
+fzero_gp|F-Zero - GP Legend
+fzero_max|F-Zero - Maximum Velocity
+gamewatch4|Game & Watch Gallery 4
+goldensun|Golden Sun
+gta|Grand Theft Auto Advance
+gunstar_super_heroes|Gunstar Super Heroes
+hamtaro_heartbreak|Hamtaro - Ham-Ham Heartbreak
+hmfmt|Harvest Moon - Friends Of Mineral Town
+hmmfmt|Harvest Moon - More Friends Of Mineral Town
+iridion|Iridion 3D
+kirbymirror|Kirby & The Amazing Mirror
+kirbynightmare|Kirby: Nightmare in Dreamland
+superstar|Mario & Luigi: Superstar Saga
+mariokart|Mario Kart: Super Circuit
+marioparty|Mario Party Advance
+mariopinball|Mario Pinball Land
+mvsdk|Mario V.S. Donkey Kong
+megamanbass|Megaman & Bass
+megaman_battle1|Megaman Battle Network 1
+megaman_battle2|Megaman Battle Network 2
+megaman_battle3_blue|Megaman Battle Network 3 Blue
+megaman_battle4_blue|Megaman Battle Network 4 Blue Moon
+megaman_battle4_red|Megaman Battle Network 4 Red Sun
+megaman_battle5|Megaman Battle Network 5 Team Protoman
+megaman_battle6|Megaman Battle Network 6 Cybeast Falzar
+megaman_zero1|Megaman Zero
+megaman_zero2|Megaman Zero 2
+megaman_zero3|Megaman Zero 3
+megaman_zero4|Megaman Zero 4
+metalslug|Metal Slug Advance
+metroid_fusion|Metroid Fusion
+mzm|Metroid Zero Mission
+momotarou_dentetsu|Momotarou Dentetsu G Gold Deck wo Tsukure!
+monopoly|Monopoly
+monster_force|Monster Force
+mortal_kombat|Mortal Kombat Advance
+nfsu|Need For Speed - Underground
+nfsu2|Need For Speed - Underground 2
+onepiece|One Piece
+pacman_world|Pacman World
+pacman_world2|Pacman World 2
+pokemonemerald|Pokemon Emerald
+pokemonek|Pokemon Emerald (Kaizo Mod)
+eprp|Pokemon Emerald (Party Randomizer Plus Mod)
+pokemongreen|Pokemon Leaf Green
+pokemonred|Pokemon Fire Red
+pokemonlp|Pokemon Light Platinum (Ruby Mod)
+mysteryred|Pokemon Mystery Dungeon Red
+pokemonruby|Pokemon Ruby
+pokemonsapphire|Pokemon Sapphire
+pprs|Pokemon Pinball - Ruby & Sapphire
+gba_video_pokemon_1|Pokemon Video Show Pak 1
+gba_video_pokemon_2|Pokemon Video Show Pak 2
+gba_video_pokemon_3|Pokemon Video Show Pak 3
+gba_video_pokemon_4|Pokemon Video Show Pak 4
+puyopop|Puyo Pop
+ppf|Puyo Pop Fever
+r3hh|Rayman 3 - Hoodlum Havoc
+sonic_advance|Sonic Advance
+sonic_advance2|Sonic Advance 2
+sonic_advance3|Sonic Advance 3
+sonicbattle|Sonic Battle
+sonicpinball|Sonic Pinball
+sthg|Sonic The Hedgehog - Genesis
+spyro_adventure|Spyro Adventure
+spyro_ice|Spyro: Season of Ice
+spyro_flame|Spyro 2: Season of Flame
+supermarioadvance|Super Mario Advance
+supermarioadvance2|Super Mario Advance 2
+supermarioadvance3|Super Mario Advance 3
+supermarioadvance4|Super Mario Advance 4
+sma4+|Super Mario Advance 4 (Wii U Version)
+supermonkeyballjr|Super Monkey Ball Jr
+super_street_fighter_2_turbo_revival|Super Street Fighter II: Turbo Revival
+super_street_fighter_3_alpha|Super Street Fighter III: Alpha
+tales_of_phantasia|Tales of Phantasia
+tak2_staff_of_dreams|Tak 2: The Staff of Dreams
+tmnt|Teenage Mutant Ninja Turtles
+tetris_worlds|Tetris Worlds
+sims_bustin_out|The Sims: Bustin ' Out
+sims2|The Sims 2
+simpsons|The Simpsons: Road Rage
+thps2|Tony Hawk's Pro Skater 2
+turok_evolution|Turok Evolution
+ty2|Ty the Tasmanian Tiger 2 - Bush Rescue
+ty3|Ty the Tasmanian Tiger 3 - Night of the Quinkan
+warioland4|Wario Land 4
+wario_ware|Wario Ware Inc
+zelda_past|The Legend of Zelda: A Link to the Past
+zelda_minish|The Legend of Zelda: The Minish Cap
+pokemongb|The Pokemon Collection
+marioland|The Mario Land Collection
+nesgh1|NES Greatest Hits 1
+`;
 
-function showCategory(category, button) {
-    currentCategory = category;
+const games = ALL.trim().split("\n").map(line => {
+    const [id, name] = line.split("|");
+    return {id, name};
+});
 
-    document.querySelectorAll(".tab").forEach(tab => {
-        tab.classList.remove("active");
-    });
+function createTile(game) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    const img = document.createElement("img");
+    const span = document.createElement("span");
 
-    button.classList.add("active");
+    a.className = "tile";
+    a.href = "./launcher.html#" + game.id;
+    a.title = game.name;
 
-    document.getElementById("gba").classList.toggle("hidden", category !== "gba" && category !== "all");
-    document.getElementById("gb").classList.toggle("hidden", category !== "gb" && category !== "all");
-    document.getElementById("nes").classList.toggle("hidden", category !== "nes" && category !== "all");
+    img.src = "Binaries/gba.png";
+    img.alt = game.name;
+    img.loading = "lazy";
 
-    document.getElementById("categoryTitle").textContent =
-        category === "gba" ? "Game Boy Advance Games" :
-        category === "gb" ? "Game Boy Games" :
-        category === "nes" ? "NES Games" : "All Games";
+    span.textContent = game.name;
 
-    searchGames();
+    a.append(img, span);
+    li.appendChild(a);
+
+    return li;
 }
 
-function searchGames() {
-    let search = document.getElementById("search").value.toLowerCase();
-    let visible = 0;
+function render() {
+    const term = document.getElementById("q").value.trim().toLowerCase();
+    const grid = document.getElementById("all");
 
-    document.querySelectorAll(".game").forEach(game => {
-        let parent = game.closest("#gba, #gb, #nes");
-        let category = parent.id;
+    grid.innerHTML = "";
 
-        let categoryVisible = currentCategory === "all" || currentCategory === category;
-        let matches = game.textContent.toLowerCase().includes(search);
+    const results = games.filter(game =>
+        game.name.toLowerCase().includes(term)
+    );
 
-        let show = categoryVisible && matches;
-        game.classList.toggle("hidden", !show);
-
-        if (show) visible++;
+    results.forEach(game => {
+        grid.appendChild(createTile(game));
     });
 
-    document.getElementById("count").textContent = visible + " games";
-    document.getElementById("noResults").classList.toggle("hidden", visible !== 0);
+    document.getElementById("count").textContent =
+        results.length + " games";
+
+    document.getElementById("empty").style.display =
+        results.length ? "none" : "block";
 }
-searchGames();
+
+document.getElementById("q").addEventListener("input", render);
+
+render();
 </script>
 
 </body>
